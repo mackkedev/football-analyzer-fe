@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Brain, CornerDownRight } from 'lucide-react';
-import { getMatch, getMatchAnalysis } from '../services/api';
+import { ArrowLeft, Brain, ChevronDown, ChevronUp, CornerDownRight, ListOrdered } from 'lucide-react';
+import { getMatch, getMatchAnalysis, getLeagueTable, getTeamMatches } from '../services/api';
+import LeagueTable, { FormBadges, pctText } from '../components/LeagueTable';
+import RecentMatches from '../components/RecentMatches';
 import {
   RESULT_LABELS, formatConfidence, getConfidenceColor,
   formatDate, formatTime, getLeagueMeta
@@ -14,6 +16,9 @@ export default function MatchDetail() {
   const [match, setMatch] = useState(null);
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [table, setTable] = useState([]);
+  const [showTable, setShowTable] = useState(false);
+  const [recent, setRecent] = useState({ home: [], away: [] });
 
   useEffect(() => {
     loadData();
@@ -28,6 +33,16 @@ export default function MatchDetail() {
       ]);
       setMatch(matchData);
       setAnalysis(analysisData);
+      // Table and recent matches are extra context: the page works without them
+      if (matchData) {
+        const [tableData, homeRecent, awayRecent] = await Promise.all([
+          matchData.league?.id ? getLeagueTable(matchData.league.id).catch(() => []) : [],
+          getTeamMatches(matchData.homeTeam.id, 5).catch(() => []),
+          getTeamMatches(matchData.awayTeam.id, 5).catch(() => []),
+        ]);
+        setTable(tableData);
+        setRecent({ home: homeRecent, away: awayRecent });
+      }
     } catch (err) {
       console.error(err);
     } finally {
@@ -115,6 +130,47 @@ export default function MatchDetail() {
           </div>
         )}
       </div>
+
+      {/* Standings and form of both teams */}
+      {(table.length > 0 || recent.home.length > 0 || recent.away.length > 0) && (
+        <div className="detail-form card">
+          <div className="analysis-header">
+            <ListOrdered size={20} />
+            <h2>Table &amp; Form</h2>
+          </div>
+          {table.length > 0 && (
+            <TeamCompare
+              home={table.find((r) => r.team.id === match.homeTeam.id)}
+              away={table.find((r) => r.team.id === match.awayTeam.id)}
+              homeName={match.homeTeam.name}
+              awayName={match.awayTeam.name}
+            />
+          )}
+
+          <div className="detail-recent">
+            <div>
+              <h3>{match.homeTeam.name} — latest matches</h3>
+              <RecentMatches matches={recent.home} teamId={match.homeTeam.id} compact />
+            </div>
+            <div>
+              <h3>{match.awayTeam.name} — latest matches</h3>
+              <RecentMatches matches={recent.away} teamId={match.awayTeam.id} compact />
+            </div>
+          </div>
+
+          {table.length > 0 && (
+            <>
+              <button className="detail-form-toggle" onClick={() => setShowTable((v) => !v)}>
+                {showTable ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showTable ? 'Hide' : 'Show'} full table
+              </button>
+              {showTable && (
+                <LeagueTable rows={table} highlight={[match.homeTeam.id, match.awayTeam.id]} />
+              )}
+            </>
+          )}
+        </div>
+      )}
 
       {/* AI Analysis */}
       {analysis && (
@@ -261,6 +317,45 @@ function AnalysisBlock({ title, prediction, confidence, actual, correct }) {
         <div className="analysis-block-actual">
           Actual: <strong>{actual}</strong>
         </div>
+      )}
+    </div>
+  );
+}
+
+const avg = (v) => (v == null ? '—' : Number(v).toFixed(2));
+const wdl = (w, d, l) => `${w ?? 0}-${d ?? 0}-${l ?? 0}`;
+
+/** Side-by-side key numbers for the two teams. The home team's home record faces the away team's away record. */
+function TeamCompare({ home, away, homeName, awayName }) {
+  const rows = [
+    ['Position', (t) => t.position],
+    ['Points', (t) => `${t.points} (${t.played} played)`],
+    ['Record W-D-L', (t) => wdl(t.wins, t.draws, t.losses)],
+    ['Goals', (t) => `${t.goalsScored}–${t.goalsConceded} (${t.goalDifference > 0 ? '+' : ''}${t.goalDifference})`],
+    ['Avg scored / conceded', (t) => `${avg(t.avgGoalsScored)} / ${avg(t.avgGoalsConceded)}`],
+    ['Home W-D-L', (t) => wdl(t.homeWins, t.homeDraws, t.homeLosses), 'home'],
+    ['Away W-D-L', (t) => wdl(t.awayWins, t.awayDraws, t.awayLosses), 'away'],
+    ['Form', (t) => <FormBadges form={t.last5Form} />],
+    ['Both teams scored', (t) => pctText(t.bttsPct)],
+    ['Over 2.5 goals', (t) => pctText(t.over25Pct)],
+    ['More goals 2nd half', (t) => pctText(t.moreGoals2ndHalfPct)],
+  ];
+  const cell = (team, get) => (team ? get(team) : <span className="detail-form-missing">—</span>);
+
+  return (
+    <div className="detail-form-compare">
+      <div className="detail-form-row detail-form-head">
+        <span>{homeName}</span><span /><span>{awayName}</span>
+      </div>
+      {rows.map(([label, get, side]) => (
+        <div key={label} className="detail-form-row">
+          <span className={side === 'home' ? 'detail-form-focus' : ''}>{cell(home, get)}</span>
+          <span className="detail-form-label">{label}</span>
+          <span className={side === 'away' ? 'detail-form-focus' : ''}>{cell(away, get)}</span>
+        </div>
+      ))}
+      {(!home || !away) && (
+        <p className="detail-form-missing">One of the teams is missing from the table — run Sync team form.</p>
       )}
     </div>
   );

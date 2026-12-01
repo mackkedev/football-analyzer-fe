@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>MATCHIQ – Lägg till matcher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D1015}
+a{color:#C8F25A}a:hover{color:#E4FF9A}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0D1015; color: #E8ECF1; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #232A33; background: #0D1015">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em; color: #E8ECF1; text-decoration: none">MATCH<span style="color: #C8F25A">IQ</span></a>
+<nav aria-label="Huvudmeny" style="display: flex; gap: 6px; flex-wrap: wrap">
+<a href="AddMatches.dc.html" style="padding: 10px 14px; border-radius: 8px; background: #1B222B; color: #E8ECF1; text-decoration: none; font-weight: 600">Matcher</a>
+<a href="Main.dc.html" style="padding: 10px 14px; border-radius: 8px; color: #9AA4B2; text-decoration: none; font-weight: 500">AI-analys</a>
+<a href="Main.dc.html" style="padding: 10px 14px; border-radius: 8px; color: #9AA4B2; text-decoration: none; font-weight: 500">Resultat</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="padding: 6px 10px; border: 1px solid #3A4350; border-radius: 999px; font-size: 12px; color: #9AA4B2">Exempeldata</span>
+<span style="font-size: 14px; color: #9AA4B2">Spelbudget <strong style="color: #E8ECF1">[DIN BUDGET] kr</strong></span>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; font-weight: 700">Lägg till matcher</h1>
+<p style="margin: 0; color: #9AA4B2; font-size: 16px">Välj de matcher du vill att AI:n analyserar. Förhandssignalen visar var modellens snabbkoll redan ser en skillnad mot oddsen, och datakolumnen visar om skador, form och inbördes möten finns för en fullständig analys.</p>
+</div>
+<button type="button" onClick="{{pickInteresting}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #C8F25A; background: transparent; color: #C8F25A; font-weight: 600; cursor: pointer">Välj alla intressanta</button>
+</section>
+
+<section aria-label="Filter" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 16px; background: #151A21; border: 1px solid #232A33; border-radius: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #9AA4B2; text-transform: uppercase; letter-spacing: 0.08em">Dag</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #9AA4B2; text-transform: uppercase; letter-spacing: 0.08em">Liga</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{leagues}}" as="l" hint-placeholder-count="4"><button type="button" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 220px; min-width: 0">
+<label for="sok" style="font-size: 12px; color: #9AA4B2; text-transform: uppercase; letter-spacing: 0.08em">Sök lag</label>
+<input id="sok" type="search" placeholder="t.ex. Arsenal" value="{{query}}" onChange="{{onSearch}}" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border-radius: 10px; border: 1px solid #3A4350; background: #0D1015; color: #E8ECF1; font-size: 15px">
+</div>
+<button type="button" aria-pressed="{{onlyFullPressed}}" onClick="{{toggleFull}}" style="{{fullStyle}}">
+<span style="{{fullBoxStyle}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D1015" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg></span>
+Bara full data
+</button>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-labelledby="matchlista" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="matchlista" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Matcher</h2>
+<span style="font-size: 13px; color: #9AA4B2">{{shownText}}</span>
+</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="background: #151A21; border: 1px solid #232A33; border-radius: 16px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #232A33">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">{{g.name}}</h3>
+<span style="font-size: 13px; color: #9AA4B2">{{g.countText}}</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px">
+<thead>
+<tr style="color: #9AA4B2; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; text-align: left">
+<th scope="col" style="padding: 10px 18px; font-weight: 600; width: 90px">Avspark</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600">Match</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: center; width: 64px">1</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: center; width: 64px">X</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: center; width: 64px">2</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600">Data</th>
+<th scope="col" style="padding: 10px 8px; font-weight: 600">Förhandssignal</th>
+<th scope="col" style="padding: 10px 18px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Välj</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<tr style="{{r.rowStyle}}">
+<td style="padding: 12px 18px; border-top: 1px solid #232A33; color: #9AA4B2">{{r.kickoff}}</td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33; font-weight: 600">{{r.home}} – {{r.away}}</td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33; text-align: center">{{r.o1}}</td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33; text-align: center">{{r.oX}}</td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33; text-align: center">{{r.o2}}</td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33"><span style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{r.badges}}" as="b" hint-placeholder-count="3"><span style="{{b.style}}">{{b.label}}</span></sc-for></span></td>
+<td style="padding: 12px 8px; border-top: 1px solid #232A33"><span style="{{r.signalStyle}}">{{r.signal}}</span></td>
+<td style="padding: 8px 18px; border-top: 1px solid #232A33; text-align: right"><button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.toggle}}" style="{{r.btnStyle}}">{{r.btnText}}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-for>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 24px; border: 1px dashed #3A4350; border-radius: 16px; color: #9AA4B2; text-align: center">Inga matcher matchar filtret. Prova en annan dag eller liga.</p>
+</sc-if>
+
+<p style="margin: 0; font-size: 13px; color: #9AA4B2"><strong style="color: #C8F25A">Intressant</strong> = snabbkollen ser en skillnad mellan modellens sannolikhet och oddsen i minst en marknad. <strong style="color: #E8ECF1">Neutral</strong> = marknaden verkar prissätta rätt. Den fullständiga analysen görs först när du klickar Analysera.</p>
+</section>
+
+<aside aria-labelledby="valda" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #151A21; border: 1px solid #232A33; border-radius: 16px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="valda" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Valda matcher</h2>
+<span style="{{countStyle}}">{{countText}}</span>
+</div>
+<sc-if value="{{hasSelected}}" hint-placeholder-val="{{true}}">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{selected}}" as="s" hint-placeholder-count="4">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px 8px 12px; background: #0D1015; border: 1px solid #232A33; border-radius: 10px">
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; color: #9AA4B2">{{s.league}} · {{s.kickoff}}</span><span style="font-weight: 600; font-size: 14px">{{s.home}} – {{s.away}}</span></div>
+<button type="button" aria-label="Ta bort matchen" onClick="{{s.remove}}" style="width: 44px; height: 44px; flex: none; border: none; background: transparent; color: #9AA4B2; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{noSelected}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 16px; border: 1px dashed #3A4350; border-radius: 10px; color: #9AA4B2; font-size: 14px">Inga matcher valda ännu. Välj i listan eller klicka "Välj alla intressanta".</p>
+</sc-if>
+<sc-if value="{{hasPartial}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(232,197,71,0.12); color: #E8C547; font-size: 13px; font-weight: 600">{{partialText}}</p>
+</sc-if>
+<sc-if value="{{hasSelected}}" hint-placeholder-val="{{true}}">
+<a href="Main.dc.html" style="min-height: 48px; border-radius: 12px; background: #C8F25A; color: #0D1015; font-weight: 700; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">{{ctaText}}</a>
+</sc-if>
+<sc-if value="{{noSelected}}" hint-placeholder-val="{{false}}">
+<span style="min-height: 48px; border-radius: 12px; background: #1B222B; color: #9AA4B2; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">Analysera</span>
+</sc-if>
+<p style="margin: 0; font-size: 12px; color: #9AA4B2">Färre matcher ger en skarpare analys. Kvalitet före kvantitet.</p>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #232A33; font-size: 13px; color: #9AA4B2">
+<span>Spel kan leda till förluster. Sätt gränser innan du spelar.</span>
+<span><a href="https://www.spelpaus.se">Spelpaus.se</a> · Stödlinjen 020-81 91 00 · 18 år</span>
+</footer>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"maxMatches":{"editor":"int","default":10,"min":1,"max":30,"section":"Urval"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { day: 'helg', league: 'Alla', query: '', onlyFull: false, selected: ['f1', 'f2', 'f3', 'f4'] };
+  }
+  renderVals() {
+    var self = this;
+    var max = this.props.maxMatches ?? 10;
+    var LIME = '#C8F25A', ORANGE = '#FF8A5C', YELLOW = '#E8C547';
+    var fmt = function (x) { return x.toFixed(2).replace('.', ','); };
+    var FIX = [
+      { id: 'f1', league: 'Premier League', day: 'lör', kickoff: 'Lör 16:00', home: 'Arsenal', away: 'Brentford', odds: [1.55, 4.40, 6.00], form: true, inj: true, h2h: true, signal: 'Intressant' },
+      { id: 'f5', league: 'Premier League', day: 'lör', kickoff: 'Lör 16:00', home: 'Chelsea', away: 'Burnley', odds: [1.30, 5.75, 9.50], form: true, inj: true, h2h: true, signal: 'Neutral' },
+      { id: 'f2', league: 'Premier League', day: 'lör', kickoff: 'Lör 18:30', home: 'Aston Villa', away: 'Newcastle', odds: [2.55, 3.60, 2.70], form: true, inj: true, h2h: true, signal: 'Intressant' },
+      { id: 'f3', league: 'Premier League', day: 'sön', kickoff: 'Sön 15:00', home: 'Fulham', away: 'Everton', odds: [2.10, 3.30, 3.70], form: true, inj: true, h2h: true, signal: 'Intressant' },
+      { id: 'f4', league: 'Premier League', day: 'sön', kickoff: 'Sön 17:30', home: 'Leeds', away: 'Wolves', odds: [2.25, 3.40, 3.20], form: true, inj: true, h2h: true, signal: 'Neutral' },
+      { id: 'f6', league: 'Championship', day: 'lör', kickoff: 'Lör 16:00', home: 'Sheffield Wednesday', away: 'Coventry', odds: [3.10, 3.40, 2.25], form: true, inj: true, h2h: true, signal: 'Neutral' },
+      { id: 'f7', league: 'Championship', day: 'lör', kickoff: 'Lör 16:00', home: 'Norwich', away: 'Millwall', odds: [2.30, 3.30, 3.20], form: true, inj: true, h2h: true, signal: 'Intressant' },
+      { id: 'f8', league: 'Championship', day: 'lör', kickoff: 'Lör 16:00', home: 'Wrexham', away: 'Hull', odds: [2.05, 3.50, 3.50], form: true, inj: true, h2h: false, signal: 'Neutral' },
+      { id: 'f9', league: 'Bundesliga', day: 'lör', kickoff: 'Lör 15:30', home: 'Bayern München', away: 'Freiburg', odds: [1.28, 6.00, 9.00], form: true, inj: true, h2h: true, signal: 'Neutral' },
+      { id: 'f10', league: 'Bundesliga', day: 'sön', kickoff: 'Sön 15:30', home: 'Union Berlin', away: 'Mainz', odds: [2.50, 3.20, 2.90], form: true, inj: false, h2h: true, signal: 'Intressant' }
+    ];
+    var LEAGUES = ['Alla', 'Premier League', 'Championship', 'Bundesliga'];
+    var DAYS = [{ id: 'helg', label: 'Hela helgen' }, { id: 'lör', label: 'Lördag 21/11' }, { id: 'sön', label: 'Söndag 22/11' }];
+    var st = this.state;
+    var full = function (f) { return f.form && f.inj && f.h2h; };
+    var chip = function (on) {
+      return 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; ' +
+        (on ? 'background: #E8ECF1; color: #0D1015; border: 1px solid #E8ECF1' : 'background: transparent; color: #E8ECF1; border: 1px solid #3A4350');
+    };
+    var isSel = function (id) { return st.selected.indexOf(id) !== -1; };
+    var toggle = function (id) {
+      var s = self.state.selected.slice();
+      var i = s.indexOf(id);
+      if (i !== -1) { s.splice(i, 1); } else if (s.length < max) { s.push(id); }
+      self.setState({ selected: s });
+    };
+    var q = (st.query || '').trim().toLowerCase();
+    var visible = FIX.filter(function (f) {
+      if (st.day !== 'helg' && f.day !== st.day) return false;
+      if (st.league !== 'Alla' && f.league !== st.league) return false;
+      if (st.onlyFull && !full(f)) return false;
+      if (q && (f.home + ' ' + f.away).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var atMax = st.selected.length >= max;
+    var badge = function (label, ok) {
+      return { label: label, style: 'font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; ' + (ok ? 'background: #1B222B; color: ' + LIME : 'background: rgba(255,138,92,0.12); color: ' + ORANGE + '; text-decoration: line-through') };
+    };
+    var groups = LEAGUES.slice(1).map(function (lg) {
+      var rows = visible.filter(function (f) { return f.league === lg; }).map(function (f) {
+        var on = isSel(f.id);
+        var blocked = !on && atMax;
+        return {
+          kickoff: f.kickoff, home: f.home, away: f.away,
+          o1: fmt(f.odds[0]), oX: fmt(f.odds[1]), o2: fmt(f.odds[2]),
+          badges: [badge('Form', f.form), badge('Skador', f.inj), badge('H2H', f.h2h)],
+          signal: f.signal,
+          signalStyle: 'font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; ' + (f.signal === 'Intressant' ? 'color: ' + LIME + '; border: 1px solid ' + LIME : 'color: #9AA4B2; border: 1px solid #3A4350'),
+          rowStyle: on ? 'background: #1B222B' : 'background: transparent',
+          pressed: on ? 'true' : 'false',
+          btnText: on ? 'Vald' : (blocked ? 'Max nått' : 'Välj'),
+          btnStyle: 'min-height: 40px; min-width: 88px; padding: 0 14px; border-radius: 10px; font-weight: 600; cursor: ' + (blocked ? 'not-allowed' : 'pointer') + '; ' +
+            (on ? 'background: ' + LIME + '; color: #0D1015; border: 1px solid ' + LIME : 'background: transparent; color: ' + (blocked ? '#9AA4B2' : '#E8ECF1') + '; border: 1px solid #3A4350'),
+          toggle: function () { toggle(f.id); }
+        };
+      });
+      return { name: lg, rows: rows, countText: rows.length + (rows.length === 1 ? ' match' : ' matcher') };
+    }).filter(function (g) { return g.rows.length > 0; });
+    var selected = st.selected.map(function (id) { return FIX.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean);
+    var partial = selected.filter(function (f) { return !full(f); }).length;
+    return {
+      query: st.query,
+      onSearch: function (e) { self.setState({ query: e && e.target ? e.target.value : '' }); },
+      days: DAYS.map(function (d) { var on = st.day === d.id; return { label: d.label, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ day: d.id }); } }; }),
+      leagues: LEAGUES.map(function (l) { var on = st.league === l; return { label: l, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ league: l }); } }; }),
+      onlyFullPressed: st.onlyFull ? 'true' : 'false',
+      toggleFull: function () { self.setState({ onlyFull: !self.state.onlyFull }); },
+      fullStyle: 'min-height: 44px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: #E8ECF1; border: 1px solid ' + (st.onlyFull ? LIME : '#3A4350'),
+      fullBoxStyle: 'width: 20px; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: center; ' + (st.onlyFull ? 'background: ' + LIME : 'background: transparent; border: 1px solid #3A4350'),
+      groups: groups, empty: groups.length === 0,
+      shownText: visible.length + ' av ' + FIX.length + ' visas',
+      pickInteresting: function () {
+        var s = self.state.selected.slice();
+        FIX.forEach(function (f) { if (f.signal === 'Intressant' && full(f) && s.indexOf(f.id) === -1 && s.length < max) s.push(f.id); });
+        self.setState({ selected: s });
+      },
+      selected: selected.map(function (f) { return { league: f.league, kickoff: f.kickoff, home: f.home, away: f.away, remove: function () { toggle(f.id); } }; }),
+      hasSelected: selected.length > 0, noSelected: selected.length === 0,
+      countText: selected.length + ' av ' + max,
+      countStyle: 'font-size: 13px; font-weight: 600; color: ' + (atMax ? YELLOW : '#9AA4B2'),
+      hasPartial: partial > 0,
+      partialText: partial + (partial === 1 ? ' vald match saknar' : ' valda matcher saknar') + ' delar av datan. AI:n analyserar dem med lägre säkerhet.',
+      ctaText: 'Analysera ' + selected.length + (selected.length === 1 ? ' match' : ' matcher')
+    };
+  }
+}
+</script>
+</body>
+</html>

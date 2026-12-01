@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Calendar, RefreshCw } from 'lucide-react';
 import { getWeekendMatches, getLeagues } from '../services/api';
-import { getLeagueMeta, formatDate } from '../services/constants';
+import { getLeagueMeta } from '../services/constants';
 import LeagueFilter from '../components/LeagueFilter';
 import MatchCard from '../components/MatchCard';
 import './Dashboard.css';

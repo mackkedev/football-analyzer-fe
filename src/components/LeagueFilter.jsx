@@ -1,16 +1,18 @@
 import { getLeagueMeta } from '../services/constants';
 import './LeagueFilter.css';
 
-export default function LeagueFilter({ leagues, selected, onSelect }) {
+export default function LeagueFilter({ leagues, selected, onSelect, showAll = true }) {
   return (
     <div className="league-filter">
-      <button
-        className={`league-tab ${selected === null ? 'active' : ''}`}
-        onClick={() => onSelect(null)}
-      >
-        <span className="league-tab-flag">⚽</span>
-        <span className="league-tab-name">All Leagues</span>
-      </button>
+      {showAll && (
+        <button
+          className={`league-tab ${selected === null ? 'active' : ''}`}
+          onClick={() => onSelect(null)}
+        >
+          <span className="league-tab-flag">⚽</span>
+          <span className="league-tab-name">All Leagues</span>
+        </button>
+      )}
 
       {leagues.map((league) => {
         const meta = getLeagueMeta(league.name);

@@ -1,8 +1,12 @@
-import { Outlet, NavLink } from 'react-router-dom';
-import { BarChart3, Target, Settings, Zap, Ticket } from 'lucide-react';
+import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { BarChart3, Target, Settings, Zap, Ticket, Globe, ListOrdered, Sparkles } from 'lucide-react';
 import './Layout.css';
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  // The AI-analys tab covers both the analysis and picking its matches
+  const aiTabActive = pathname.startsWith('/analys') || pathname.startsWith('/matcher');
+
   return (
     <div className="layout">
       <header className="header">
@@ -22,6 +26,14 @@ export default function Layout() {
               <BarChart3 size={16} />
               <span>Weekend</span>
             </NavLink>
+            <NavLink to="/analys" className={`nav-link ${aiTabActive ? 'active' : ''}`}>
+              <Sparkles size={16} />
+              <span>AI-analys</span>
+            </NavLink>
+            <NavLink to="/tables" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              <ListOrdered size={16} />
+              <span>Tables</span>
+            </NavLink>
             <NavLink to="/accuracy" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <Target size={16} />
               <span>Accuracy</span>
@@ -29,6 +41,10 @@ export default function Layout() {
             <NavLink to="/stryktipset" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <Ticket size={16} />
               <span>Stryktipset</span>
+            </NavLink>
+            <NavLink to="/europatipset" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              <Globe size={16} />
+              <span>Europatipset</span>
             </NavLink>
             <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <Settings size={16} />

@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import {
-  getLeagueMeta, RESULT_LABELS,
-  formatConfidence, getConfidenceColor, getConfidenceBadge,
+  RESULT_LABELS,
+  getConfidenceColor,
   formatTime
 } from '../services/constants';
 import './MatchCard.css';

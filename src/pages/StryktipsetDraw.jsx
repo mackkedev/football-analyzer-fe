@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { getStryktipsetDraw } from '../services/api';
+import { POOL_PRODUCTS } from '../services/constants';
 import { DrawCoupon } from './Stryktipset';
 import './Stryktipset.css';
 
@@ -20,7 +21,8 @@ function LoadingSkeleton() {
   );
 }
 
-export default function StryktipsetDraw() {
+export default function StryktipsetDraw({ product = 'stryktipset' }) {
+  const pool = POOL_PRODUCTS[product] || POOL_PRODUCTS.stryktipset;
   const { drawNumber } = useParams();
   const [draw, setDraw] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,7 +32,7 @@ export default function StryktipsetDraw() {
     try {
       setLoading(true);
       setError(null);
-      setDraw(await getStryktipsetDraw(drawNumber));
+      setDraw(await getStryktipsetDraw(drawNumber, product));
     } catch (err) {
       setError(
         err.response?.status === 404
@@ -40,14 +42,14 @@ export default function StryktipsetDraw() {
     } finally {
       setLoading(false);
     }
-  }, [drawNumber]);
+  }, [drawNumber, product]);
 
   useEffect(() => { load(); }, [load]);
 
   return (
     <div className="container">
       <div className="draw-detail-back">
-        <Link to="/stryktipset/history" className="btn-back">
+        <Link to={`${pool.path}/history`} className="btn-back">
           <ArrowLeft size={14} />
           History
         </Link>

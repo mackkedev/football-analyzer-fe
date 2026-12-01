@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Brain, Clock, CheckCircle, XCircle, ChevronDown, ChevronUp, History, RefreshCw } from 'lucide-react';
 import { getStryktipsetCurrent } from '../services/api';
+import { POOL_PRODUCTS } from '../services/constants';
+import RowExportPanel from '../components/RowExportPanel';
+import SpikePicker from '../components/SpikePicker';
 import './Stryktipset.css';
 
 // ---- Helpers ----
@@ -15,11 +18,12 @@ function formatKickoff(dt) {
   return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function formatCloseTime(dt) {
+// Spelstopp in Swedish, e.g. "ons 25 nov 20:44"
+function formatSpelstopp(dt) {
   if (!dt) return '—';
   const d = new Date(dt);
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const days = ['sön', 'mån', 'tis', 'ons', 'tor', 'fre', 'lör'];
+  const months = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const pad = n => String(n).padStart(2, '0');
   return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
@@ -201,6 +205,22 @@ function CouponOverviewCard({ events }) {
   );
 }
 
+// ---- Odds-implied probability ----
+
+// Percentage points the odds-implied % must differ from the public % to count as under-/överstreckat
+const STRECK_THRESHOLD = 5;
+
+function getOddsImpliedPct(odds1, oddsX, odds2) {
+  if (odds1 == null || oddsX == null || odds2 == null) return null;
+  const o = [odds1, oddsX, odds2].map(Number);
+  if (o.some(v => !Number.isFinite(v) || v <= 1)) return null;
+  const inv = o.map(v => 1 / v);
+  const total = inv[0] + inv[1] + inv[2]; // > 1 because of bookmaker margin
+  const pct1 = Math.round((inv[0] / total) * 100);
+  const pctX = Math.round((inv[1] / total) * 100);
+  return { '1': pct1, 'X': pctX, '2': 100 - pct1 - pctX };
+}
+
 // ---- EventRow ----
 
 function EventRow({ event }) {
@@ -234,6 +254,10 @@ function EventRow({ event }) {
   const p1 = sfTotal ? Math.round((raw1 / sfTotal) * 100) : 33;
   const pX = sfTotal ? Math.round((rawX / sfTotal) * 100) : 34;
   const p2 = 100 - p1 - pX;
+
+  // Odds-implied win probability (margin removed) vs Svenska Folket
+  const oddsPct = getOddsImpliedPct(odds1, oddsX, odds2);
+  const publicPct = { '1': p1, 'X': pX, '2': p2 };
 
   const rowClass = [
     'event-row card',
@@ -282,6 +306,35 @@ function EventRow({ event }) {
                 </div>
               </div>
             </div>
+
+            {/* Odds-implied probability vs public */}
+            {oddsPct && (
+              <div className="odds-row">
+                <span className="stats-label">Odds %</span>
+                <div className="odds-cells">
+                  {['1', 'X', '2'].map(sign => {
+                    const diff = sfTotal ? oddsPct[sign] - publicPct[sign] : null;
+                    const cls = diff == null ? ''
+                      : diff >= STRECK_THRESHOLD ? 'streck-under'
+                      : diff <= -STRECK_THRESHOLD ? 'streck-over' : '';
+                    return (
+                      <div
+                        key={sign}
+                        className={`odds-cell ${cls}`}
+                        title={diff == null ? undefined
+                          : `Odds: ${oddsPct[sign]}% · Folket: ${publicPct[sign]}% · ${diff > 0 ? 'understreckat' : diff < 0 ? 'överstreckat' : 'jämnt'}`}
+                      >
+                        <span className="odds-type">{sign}</span>
+                        <span className="odds-val">{oddsPct[sign]}%</span>
+                        {diff != null && (
+                          <span className="streck-diff">{diff > 0 ? '+' : ''}{diff}</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Svenska Folket */}
             <div className="sf-row">
@@ -376,26 +429,33 @@ function EventRow({ event }) {
 export function DrawCoupon({ draw }) {
   const isOpen = draw.drawState === 'Open';
   const countdown = useCountdown(isOpen ? draw.regCloseTime : null);
+  // Re-evaluated every second while the countdown ticks
+  const msLeft = draw.regCloseTime ? new Date(draw.regCloseTime).getTime() - Date.now() : 0;
+  const spelstoppClass = !isOpen || msLeft <= 0 ? 'spelstopp-closed'
+    : msLeft < 3600000 ? 'spelstopp-urgent'
+    : msLeft < 6 * 3600000 ? 'spelstopp-soon' : '';
   const events = draw.events || [];
 
   return (
     <div className="coupon-wrap">
       <div className="coupon-header">
         <div>
-          <h1 className="coupon-title">Stryktipset</h1>
+          <h1 className="coupon-title">{(POOL_PRODUCTS[draw.product] || POOL_PRODUCTS.stryktipset).name}</h1>
           <p className="coupon-subtitle">Omgång {draw.drawNumber}</p>
         </div>
         <div className="coupon-meta">
           <span className={`draw-state-badge ${isOpen ? 'state-open' : 'state-finalized'}`}>
             {draw.drawState}
           </span>
-          <div className="close-time">
-            <Clock size={13} />
-            {isOpen
-              ? <span>Closes in {countdown}</span>
-              : <span>Closed {formatCloseTime(draw.regCloseTime)}</span>
-            }
-          </div>
+          {draw.regCloseTime && (
+            <div className={`spelstopp ${spelstoppClass}`}>
+              <Clock size={14} />
+              <span className="spelstopp-label">Spelstopp</span>
+              <strong className="spelstopp-time">{formatSpelstopp(draw.regCloseTime)}</strong>
+              {isOpen && msLeft > 0 && <span className="spelstopp-countdown">om {countdown}</span>}
+              {(!isOpen || msLeft <= 0) && <span className="spelstopp-countdown">passerat</span>}
+            </div>
+          )}
         </div>
       </div>
 
@@ -429,28 +489,105 @@ function LoadingSkeleton() {
   );
 }
 
+// ---- Per-draw choices saved in the browser (spikes, own %) ----
+
+const isMatch = (n) => Number(n) >= 1 && Number(n) <= 13;
+const validSpike = (s) => ['1', 'X', '2'].includes(s);
+// Rödmarkerade signs per match: one or two of 1/X/2 (one must remain)
+const validExcluded = (e) => Array.isArray(e) && e.length >= 1 && e.length <= 2 && e.every(validSpike)
+  && new Set(e).size === e.length;
+const validPercent = (p) => Array.isArray(p) && p.length === 3
+  && p.every((v) => typeof v === 'number' && v >= 0) && p.some((v) => v > 0);
+
+function loadDrawChoice(prefix, product, drawNumber, isValid) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(`${prefix}${product}:${drawNumber}`) || '{}');
+    // Keep only valid entries for match 1-13
+    return Object.fromEntries(Object.entries(parsed).filter(([n, v]) => isMatch(n) && isValid(v)));
+  } catch {
+    return {};
+  }
+}
+
+function saveDrawChoice(prefix, product, drawNumber, value) {
+  try {
+    const key = `${prefix}${product}:${drawNumber}`;
+    // Drop what was saved for older draws of the same product
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(`${prefix}${product}:`) && k !== key) localStorage.removeItem(k);
+    }
+    if (Object.keys(value).length === 0) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage unavailable (private mode, blocked) — choices just won't survive a reload
+  }
+}
+
 // ---- Page ----
 
-export default function Stryktipset() {
+export default function Stryktipset({ product = 'stryktipset' }) {
+  const pool = POOL_PRODUCTS[product] || POOL_PRODUCTS.stryktipset;
   const [draw, setDraw] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  // Spikes shared by the AI coupon and the row calculation: { eventNumber: '1' | 'X' | '2' }
+  const [spikes, setSpikes] = useState({});
+  // The user's own 1/X/2 % per match for the row calculation: { eventNumber: [p1, pX, p2] }
+  const [customProbs, setCustomProbs] = useState({});
+  // Signs the user doesn't believe in — no row in the calculation gets them: { eventNumber: ['2'] | ['1', 'X'] }
+  const [excluded, setExcluded] = useState({});
+  const drawNumber = draw?.drawNumber;
 
-  const load = useCallback(async () => {
+  // Remembered per product and draw, so a reload keeps them but a new draw starts empty
+  useEffect(() => {
+    setSpikes(drawNumber != null ? loadDrawChoice('spikes:', product, drawNumber, validSpike) : {});
+    setCustomProbs(drawNumber != null ? loadDrawChoice('customprobs:', product, drawNumber, validPercent) : {});
+    setExcluded(drawNumber != null ? loadDrawChoice('excluded:', product, drawNumber, validExcluded) : {});
+  }, [product, drawNumber]);
+
+  const changeExcluded = useCallback((next) => {
+    setExcluded(next);
+    if (drawNumber != null) saveDrawChoice('excluded:', product, drawNumber, next);
+  }, [product, drawNumber]);
+
+  const changeSpikes = useCallback((next) => {
+    setSpikes(next);
+    if (drawNumber != null) saveDrawChoice('spikes:', product, drawNumber, next);
+    // A spiked sign can't also be rödmarkerad: drop that one red mark (e.g. when an AI suggestion spikes it)
+    const clash = Object.entries(next).filter(([n, s]) => excluded[n]?.includes(s));
+    if (clash.length > 0) {
+      const cleaned = { ...excluded };
+      clash.forEach(([n, s]) => {
+        const left = cleaned[n].filter((x) => x !== s);
+        if (left.length > 0) cleaned[n] = left;
+        else delete cleaned[n];
+      });
+      changeExcluded(cleaned);
+    }
+  }, [product, drawNumber, excluded, changeExcluded]);
+
+  const changeCustomProbs = useCallback((next) => {
+    setCustomProbs(next);
+    if (drawNumber != null) saveDrawChoice('customprobs:', product, drawNumber, next);
+  }, [product, drawNumber]);
+
+  // silent: refresh data without the loading skeleton (keeps panels and their state mounted)
+  const load = useCallback(async ({ silent = false } = {}) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       setError(null);
-      setDraw(await getStryktipsetCurrent());
+      setDraw(await getStryktipsetCurrent(product));
     } catch (err) {
       setError(
         err.response?.status === 404
-          ? 'No active draw available.'
+          ? `No active ${pool.name} draw available. Sync it from the Admin panel.`
           : 'Failed to load draw. Is the backend running?'
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [product, pool.name]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -461,7 +598,7 @@ export default function Stryktipset() {
           <RefreshCw size={14} className={loading ? 'spin' : ''} />
           Refresh
         </button>
-        <Link to="/stryktipset/history" className="btn-history">
+        <Link to={`${pool.path}/history`} className="btn-history">
           <History size={14} />
           Draw History
         </Link>
@@ -476,7 +613,30 @@ export default function Stryktipset() {
         </div>
       )}
 
-      {!loading && !error && draw && <DrawCoupon draw={draw} />}
+      {!loading && !error && draw && (
+        <>
+          <DrawCoupon draw={draw} />
+          <SpikePicker
+            product={product}
+            events={draw.events}
+            spikes={spikes}
+            onChange={changeSpikes}
+            excluded={excluded}
+            onExcludedChange={changeExcluded}
+            onCouponGenerated={() => load({ silent: true })}
+          />
+          <RowExportPanel
+            product={product}
+            spikes={spikes}
+            customProbs={customProbs}
+            onCustomProbsChange={changeCustomProbs}
+            onSpikesChange={changeSpikes}
+            excluded={excluded}
+            onExcludedChange={changeExcluded}
+            onSynced={() => load({ silent: true })}
+          />
+        </>
+      )}
     </div>
   );
 }

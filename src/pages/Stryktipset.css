@@ -118,12 +118,49 @@
   border: 1px solid var(--border);
 }
 
-.close-time {
+.spelstopp {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.75rem;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.8rem;
   color: var(--text-secondary);
+  white-space: nowrap;
+}
+.spelstopp-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.spelstopp-time {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.spelstopp-countdown {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.spelstopp-soon {
+  border-color: rgba(255, 193, 7, 0.35);
+}
+.spelstopp-soon .spelstopp-countdown {
+  color: #ffc107;
+}
+.spelstopp-urgent {
+  border-color: rgba(255, 82, 82, 0.45);
+  background: rgba(255, 82, 82, 0.08);
+}
+.spelstopp-urgent .spelstopp-countdown,
+.spelstopp-urgent svg {
+  color: #ff5252;
+}
+.spelstopp-closed {
+  opacity: 0.75;
 }
 
 /* ---- Events list ---- */
@@ -289,6 +326,25 @@
   font-weight: 600;
   color: var(--text-primary);
 }
+
+/* ---- Odds-implied % vs public ---- */
+
+.streck-diff {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.odds-cell.streck-under {
+  background: var(--accent-green-dim);
+  border-color: var(--accent-green);
+}
+.odds-cell.streck-under .streck-diff { color: var(--accent-green); }
+.odds-cell.streck-over {
+  background: var(--accent-red-dim);
+  border-color: rgba(255, 82, 82, 0.4);
+}
+.odds-cell.streck-over .streck-diff { color: var(--accent-red); }
 
 /* ---- Svenska Folket bar ---- */
 

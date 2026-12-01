@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Settings, Download, Brain, CheckCircle, PlayCircle, Loader2, Ticket, BarChart2 } from 'lucide-react';
 import * as api from '../services/api';
+import { POOL_PRODUCTS } from '../services/constants';
 import './Admin.css';
 
 const ACTIONS = [
   {
     key: 'fixtures',
     label: 'Sync Fixtures',
-    description: 'Fetch upcoming fixtures from football-data.org for all 5 leagues',
+    description: 'Fetch the season from football-data.org for all 5 leagues: upcoming fixtures plus played matches with results',
     icon: Download,
     fn: api.syncFixtures,
   },
@@ -17,6 +18,20 @@ const ACTIONS = [
     description: 'Fetch league standings to populate team form, position and home/away records',
     icon: BarChart2,
     fn: api.syncForm,
+  },
+  {
+    key: 'history',
+    label: 'Import Previous Seasons',
+    description: 'Import the last 2 seasons of played matches for all leagues — the history behind head-to-head stats (takes 1–2 minutes)',
+    icon: Download,
+    fn: () => api.importHistorySeasons(2),
+  },
+  {
+    key: 'odds',
+    label: 'Sync Odds',
+    description: 'Fetch bookmaker odds (1X2, Over/Under 2.5, BTTS if enabled) from The Odds API for upcoming matches. Needs ODDS_API_KEY',
+    icon: Ticket,
+    fn: api.syncOdds,
   },
   {
     key: 'analysis',
@@ -48,27 +63,35 @@ const ACTIONS = [
   },
 ];
 
-const STRYK_ACTIONS = [
+// Same three actions for each Svenska Spel pool (Stryktipset, Europatipset)
+const poolActions = ({ key, name }) => [
   {
-    key: 'stryk-sync',
-    label: 'Sync Stryktipset',
+    key: `${key}-sync`,
+    label: `Sync ${name}`,
     description: 'Fetch the current draw coupon from Svenska Spel',
     icon: Ticket,
-    fn: api.syncStryktipset,
+    fn: () => api.syncStryktipset(key),
   },
   {
-    key: 'stryk-predictions',
-    label: 'Generate Stryktipset Predictions',
-    description: 'Run Claude AI predictions on all 13 matches in the current draw',
+    key: `${key}-predictions`,
+    label: `Generate ${name} Predictions`,
+    description: 'Run AI predictions on all 13 matches in the current draw',
     icon: Brain,
-    fn: api.syncStryktipsetPredictions,
+    fn: () => api.syncStryktipsetPredictions(key),
   },
   {
-    key: 'stryk-coupon',
+    key: `${key}-coupon`,
     label: 'Generate 128kr Coupon',
     description: 'Build the optimised 128kr system bet (7 halvgarderingar + 6 singlar)',
     icon: Ticket,
-    fn: api.syncStryktipsetCoupon,
+    fn: () => api.syncStryktipsetCoupon(key),
+  },
+  {
+    key: `${key}-learn`,
+    label: 'Learn From Results',
+    description: 'Score saved AI runs of played draws against the result and let the AI write lessons for next time (runs hourly too)',
+    icon: Brain,
+    fn: () => api.learnFromResults(key),
   },
 ];
 
@@ -143,9 +166,11 @@ export default function Admin() {
         })}
       </div>
 
-      <h2 className="admin-section-title">Stryktipset</h2>
+      {Object.values(POOL_PRODUCTS).map((pool) => (
+      <div key={pool.key}>
+      <h2 className="admin-section-title">{pool.name}</h2>
       <div className="admin-grid" style={{ marginBottom: 32 }}>
-        {STRYK_ACTIONS.map((action) => {
+        {poolActions(pool).map((action) => {
           const Icon = action.icon;
           const isRunning = running[action.key];
           const result = results[action.key];
@@ -186,6 +211,8 @@ export default function Admin() {
           );
         })}
       </div>
+      </div>
+      ))}
 
       <div className="admin-schedule card">
         <h3><Settings size={16} /> Automated Schedule</h3>

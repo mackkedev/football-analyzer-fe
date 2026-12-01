@@ -1,0 +1,207 @@
+/* MATCHIQ "AI-analys" (/analys). Tokens, header, footer and shared blocks: ../shared/matchiq.css */
+
+.aip-h3 { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+/* ---------- Intro steps ---------- */
+.aip-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.aip-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 13px;
+}
+.aip-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--positive);
+  color: var(--on-positive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ---------- Valda matcher ---------- */
+.aip-col-matches { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.mq-page .aip-btn-dashed {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--positive);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.aip-match-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.aip-match-card.is-selected { background: var(--surface-2); border: 2px solid var(--positive); }
+.aip-match-card.is-pending { cursor: default; }
+.aip-match-card-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.aip-match-card-teams { font-weight: 600; font-size: 16px; color: var(--text); }
+.aip-best-edge { font-size: 13px; font-weight: 600; }
+.aip-pending { font-size: 13px; font-weight: 600; color: var(--muted); }
+.aip-in-coupon { font-size: 12px; color: var(--positive); font-weight: 600; }
+
+/* ---------- Analys ---------- */
+.aip-col-analysis { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.aip-analysis-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.aip-analysis-title { margin: 0; font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: var(--text); }
+.aip-analysis-meta { color: var(--muted); font-size: 14px; }
+
+.aip-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.aip-info-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Name + 5 pills need ~200px but the card is ~187px wide at 1440: let the pills drop below the name instead of
+   overflowing the card (the design overflows here) */
+.aip-form-row { flex-wrap: wrap; row-gap: 4px; }
+.aip-form-pills { display: flex; gap: 4px; }
+.aip-form-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.aip-form-pill.is-win { background: var(--positive); color: var(--on-positive); }
+.aip-form-pill.is-loss { background: var(--negative); color: var(--on-positive); }
+.aip-form-pill.is-draw { background: var(--border-strong); color: var(--text); }
+.aip-injuries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.aip-injuries li { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.aip-injury-status { font-weight: 600; }
+.aip-h2h { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.aip-h2h > div { display: flex; justify-content: space-between; gap: 8px; }
+.aip-h2h .mq-strong { white-space: nowrap; }
+
+.aip-ai-box { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: var(--radius-card); background: var(--surface-2); }
+.aip-ai-icon { flex: none; margin-top: 2px; color: var(--positive); }
+.aip-ai-text { margin: 0; color: var(--text-2); font-size: 14px; }
+
+.aip-table-scroll { overflow-x: auto; }
+/* The design says min-width 620px, but the box is only ~586px at 1440 so the table would always scroll there.
+   560px fits at 1440 and still scrolls in its box on phones. */
+.aip-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.aip-table th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.aip-table td { padding: 12px 8px; border-bottom: 1px solid var(--border); }
+.aip-table .is-num { text-align: right; }
+.aip-table td.aip-td-action { padding: 8px; }
+.aip-edge { font-weight: 700; }
+.aip-btn-market {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.aip-btn-market.is-on { background: var(--positive); color: var(--on-positive); border-color: var(--positive); }
+
+/* ---------- Kupong ---------- */
+.aip-col-coupon { flex: 1 1 320px; min-width: 0; }
+.aip-panel-coupon { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.aip-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.aip-pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+.aip-pick-text { display: flex; flex-direction: column; min-width: 0; }
+.aip-pick-right { display: flex; align-items: center; gap: 6px; }
+.aip-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.aip-total { background: var(--bg); border-radius: var(--radius-small); padding: 12px; }
+.aip-total-label { font-size: 12px; color: var(--muted); }
+.aip-total-value { font-family: var(--font-number); font-size: 22px; font-weight: 700; }
+.aip-total-value.is-small { font-size: 20px; font-weight: 600; }
+.aip-total-value.is-ev { font-size: 20px; font-weight: 700; }
+.aip-status { padding: 12px 14px; border-radius: var(--radius-small); font-size: 14px; font-weight: 600; }
+.aip-status.is-ok { background: var(--positive-bg); color: var(--positive); }
+.aip-status.is-bad { background: var(--negative-bg); color: var(--negative); }
+.aip-stake {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+/* ---------- Håller modellen? ---------- */
+.aip-tracker { display: flex; flex-direction: column; gap: 12px; }
+.aip-tracker-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.aip-tracker-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px; }
+.aip-tracker-value { font-family: var(--font-number); font-size: 24px; font-weight: 700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .aip-tracker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .aip-col-analysis { padding: 16px; }
+  .aip-info-grid { grid-template-columns: minmax(0, 1fr); }
+  .aip-tracker-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.mq-page .aip-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--positive);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Last meetings under the head-to-head stats */
+.aip-meetings { list-style: none; margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.aip-meetings li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.aip-meetings li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,139 @@
+.league-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lt-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lt-views button {
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lt-views button.active {
+  background: var(--accent-green-dim);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+.lt-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.lt-wrap {
+  overflow-x: auto;
+}
+
+.lt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.lt th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.lt td {
+  text-align: center;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.lt tbody tr:hover {
+  background: var(--bg-card-hover);
+}
+
+.lt .lt-pos {
+  width: 32px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+.lt .lt-team {
+  text-align: left;
+  min-width: 160px;
+}
+.lt td.lt-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.lt td.lt-team img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.lt-team-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.lt-team-btn:hover {
+  color: var(--accent-green);
+  text-decoration: underline;
+}
+.lt .lt-pts {
+  font-weight: 800;
+}
+.lt .lt-rec {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.lt .lt-pos-gd { color: var(--accent-green); }
+.lt .lt-neg-gd { color: var(--accent-red); }
+
+.lt tr.lt-highlight td {
+  background: var(--accent-blue-dim);
+}
+.lt tr.lt-highlight td.lt-team {
+  color: var(--accent-blue);
+}
+
+.lt-muted {
+  color: var(--text-muted);
+}
+
+.form-badges {
+  display: inline-flex;
+  gap: 3px;
+}
+.form-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--bg-primary);
+}
+.form-w { background: var(--accent-green); }
+.form-d { background: var(--text-muted); color: var(--text-primary); }
+.form-l { background: var(--accent-red); }

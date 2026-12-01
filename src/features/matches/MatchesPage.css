@@ -1,0 +1,209 @@
+/* MATCHIQ "Lägg till matcher" (/matcher). Tokens, header, footer and shared blocks: ../shared/matchiq.css */
+
+.mqm-main { --main-gap: 24px; }
+.mqm-text { color: var(--text); }
+
+.mq-page .mqm-btn-interesting {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--positive);
+  background: transparent;
+  color: var(--positive);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.mq-page .mqm-btn-interesting:hover { background: var(--positive-bg); }
+
+/* ---------- Filters ---------- */
+.mqm-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 16px; }
+.mqm-filter-group { display: flex; flex-direction: column; gap: 6px; }
+.mqm-filter-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.mqm-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mq-page .mqm-chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.mq-page .mqm-chip.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.mqm-search { flex: 1 1 220px; min-width: 0; }
+.mq-page .mqm-search input {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+.mq-page .mqm-search input::placeholder { color: var(--muted); }
+.mq-page .mqm-full-toggle {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.mq-page .mqm-full-toggle.is-on { border-color: var(--positive); }
+.mqm-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  color: transparent;
+}
+.mqm-full-toggle.is-on .mqm-checkbox { background: var(--positive); border-color: var(--positive); color: var(--on-positive); }
+
+/* ---------- Match list ---------- */
+.mqm-col-list { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.mqm-league { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; }
+.mqm-league-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.mqm-league-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.mqm-table-scroll { overflow-x: auto; }
+.mqm-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+.mqm-table th {
+  padding: 10px 8px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.mqm-table td { padding: 12px 8px; border-top: 1px solid var(--border); }
+.mqm-table tr.is-selected { background: var(--surface-2); }
+.mqm-table .mqm-col-kickoff { padding-left: 18px; width: 90px; }
+.mqm-table .mqm-col-odds { text-align: center; width: 64px; }
+.mqm-table th.mqm-col-action { padding: 10px 18px; }
+.mqm-table td.mqm-col-action { padding: 8px 18px; text-align: right; }
+
+.mqm-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.mqm-badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill); }
+.mqm-badge.is-ok { background: var(--surface-2); color: var(--positive); }
+.mqm-badge.is-missing { background: var(--negative-bg); color: var(--negative); text-decoration: line-through; }
+
+.mqm-signal {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.mqm-signal.is-interesting { color: var(--positive); border-color: var(--positive); }
+
+/* 44px tall (design: 40px) to meet the 44px touch-target rule */
+.mq-page .mqm-btn-select {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.mq-page .mqm-btn-select.is-on { background: var(--positive); color: var(--on-positive); border-color: var(--positive); }
+.mq-page .mqm-btn-select.is-blocked { color: var(--muted); cursor: not-allowed; }
+
+.mqm-no-results {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-panel);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Valda matcher ---------- */
+.mqm-col-selected { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.mqm-count { font-size: 13px; font-weight: 600; color: var(--muted); }
+.mqm-count.is-max { color: var(--warning); }
+.mqm-selected-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mqm-selected-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+.mqm-selected-text { display: flex; flex-direction: column; min-width: 0; }
+.mqm-partial {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mqm-cta-disabled {
+  min-height: 48px;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mqm-intro-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mq-page .mqm-btn-secondary {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.mqm-signal.is-unknown { border-style: dashed; }
+.mqm-no-results.is-error { color: var(--negative); border-color: var(--negative); }
+.mq-page .mqm-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--positive);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}

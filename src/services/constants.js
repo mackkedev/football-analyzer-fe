@@ -72,3 +72,9 @@ export const formatTime = (dateStr) => {
   const d = new Date(dateStr);
   return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 };
+
+// Svenska Spel 13-match pools
+export const POOL_PRODUCTS = {
+  stryktipset: { key: 'stryktipset', name: 'Stryktipset', path: '/stryktipset' },
+  europatipset: { key: 'europatipset', name: 'Europatipset', path: '/europatipset' },
+};

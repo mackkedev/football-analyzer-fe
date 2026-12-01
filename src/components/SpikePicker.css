@@ -1,0 +1,141 @@
+.spike-picker {
+  margin-top: 32px;
+  padding: 20px;
+}
+
+.spike-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.spike-picker-title {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+.spike-picker-sub {
+  margin-top: 4px;
+  max-width: 620px;
+  color: var(--text-muted, #888);
+  font-size: 0.85rem;
+}
+.spike-picker-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.spike-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px;
+}
+
+.spike-picker-info,
+.spike-picker-warn,
+.spike-picker-error {
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+.spike-picker-info { color: var(--accent-green, #30a46c); }
+.spike-picker-warn { color: var(--accent-amber, #ffc107); }
+.spike-picker-error { color: var(--accent-red, #e5484d); }
+
+.spike-match {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 6px 4px 8px;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: var(--radius-sm, 6px);
+}
+.spike-match.spike-set {
+  border-color: var(--accent-blue, #448aff);
+  background: var(--accent-blue-dim, rgba(68, 138, 255, 0.12));
+}
+.spike-num {
+  width: 18px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--text-muted, #888);
+}
+.spike-teams {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+.spike-buttons {
+  display: flex;
+  gap: 3px;
+}
+.spike-btn {
+  width: 28px;
+  height: 26px;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary, #aaa);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.spike-btn:hover {
+  border-color: var(--accent-blue, #448aff);
+  color: var(--text-primary, #fff);
+}
+.spike-btn.active {
+  background: var(--accent-blue, #448aff);
+  border-color: var(--accent-blue, #448aff);
+  color: #fff;
+}
+
+
+/* Rödmarkerad: the user doesn't believe in this sign — no row in the calculation gets it */
+.spike-btn.excluded {
+  background: var(--accent-red-dim, rgba(229, 72, 77, 0.18));
+  border-color: var(--accent-red, #e5484d);
+  color: var(--accent-red, #e5484d);
+  text-decoration: line-through;
+}
+.spike-btn.excluded:hover {
+  border-color: var(--accent-red, #e5484d);
+  color: var(--accent-red, #e5484d);
+}
+.spike-picker-excluded-count {
+  color: var(--accent-red, #e5484d);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* What a click does: spika (blue) or rödmarkera (red) */
+.spike-mode {
+  display: inline-flex;
+  margin-top: 10px;
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.spike-mode button {
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #aaa);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.spike-mode button + button {
+  border-left: 1px solid var(--border, #2a2a2a);
+}
+.spike-mode button.active {
+  background: var(--accent-blue, #448aff);
+  color: #fff;
+}
+.spike-mode button.spike-mode-exclude.active {
+  background: var(--accent-red, #e5484d);
+}

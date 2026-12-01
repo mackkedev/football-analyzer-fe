@@ -1,0 +1,161 @@
+/*
+ * "Lägg till matcher" and "AI-analys" (tabs in the app's Layout): page tokens and shared building blocks.
+ * The tokens point at the app's own palette and fonts (src/index.css), so these pages look like the other tabs.
+ * --border and --border-strong come straight from the app.
+ */
+.mq-page {
+  --bg: var(--bg-primary);
+  --surface: var(--bg-card);
+  --surface-2: var(--bg-surface);
+  --text: var(--text-primary);
+  --text-2: var(--text-primary);
+  --muted: var(--text-secondary);
+  --positive: var(--accent-green);
+  --positive-hover: #69f0ae;
+  --on-positive: var(--bg-primary);
+  --negative: var(--accent-red);
+  --warning: var(--accent-amber);
+  --positive-bg: var(--accent-green-dim);
+  --negative-bg: var(--accent-red-dim);
+  --warning-bg: var(--accent-amber-dim);
+
+  --font-heading: var(--font-display);
+  --font-text: var(--font-body);
+  --font-number: var(--font-mono);
+
+  --radius-panel: var(--radius-lg);
+  --radius-card: 12px;
+  --radius-small: var(--radius-md);
+  --radius-pill: var(--radius-sm);
+
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mq-page *, .mq-page *::before, .mq-page *::after { box-sizing: border-box; }
+.mq-page button, .mq-page input { font-family: inherit; }
+.mq-page button:disabled { cursor: not-allowed; opacity: 0.5; }
+.mq-page a { color: var(--positive); }
+.mq-page a:hover { color: var(--positive-hover); }
+.mq-page button:focus-visible,
+.mq-page a:focus-visible,
+.mq-page input:focus-visible {
+  outline: 2px solid var(--positive);
+  outline-offset: 2px;
+}
+
+/* ---------- Text ---------- */
+/* Same look as the other tabs' page titles (e.g. .dashboard-title) */
+.mq-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.mq-h2 { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text); }
+.mq-muted { color: var(--muted); }
+.mq-strong { font-weight: 600; }
+.mq-text-12 { font-size: 12px; }
+.mq-text-13 { font-size: 13px; }
+.mq-text-14 { font-size: 14px; }
+.mq-m0 { margin: 0; }
+.mq-help { margin: 0; font-size: 13px; color: var(--muted); }
+.mq-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mq-page .is-positive { color: var(--positive); }
+.mq-page .is-negative { color: var(--negative); }
+.mq-page .is-warning { color: var(--warning); }
+
+/* ---------- Layout helpers ---------- */
+.mq-row-between { display: flex; justify-content: space-between; align-items: center; }
+.mq-baseline { align-items: baseline; }
+.mq-gap-8 { gap: 8px; }
+.mq-stack-4 { display: flex; flex-direction: column; gap: 4px; }
+.mq-stack-8 { display: flex; flex-direction: column; gap: 8px; }
+.mq-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+.mq-columns { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+
+/* Same width and side padding as the app's .container */
+.mq-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--main-gap, 28px);
+}
+.mq-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.mq-intro-text { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.mq-lead { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Shared controls ---------- */
+.mq-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  font-size: 14px;
+}
+.mq-btn-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mq-btn-icon:hover { color: var(--text); }
+.mq-page .mq-btn-primary {
+  min-height: 48px;
+  border-radius: var(--radius-card);
+  border: none;
+  background: var(--positive);
+  color: var(--on-positive);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.mq-page .mq-btn-primary:hover { background: var(--positive-hover); color: var(--on-positive); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  .mq-main { padding: 0 16px; }
+  .mq-h1 { font-size: 1.9rem; }
+  .mq-columns { flex-direction: column; align-items: stretch; }
+  .mq-columns > * { flex: 1 1 auto; width: 100%; }
+}

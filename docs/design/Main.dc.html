@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>MATCHIQ – AI-analys</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D1015}
+a{color:#C8F25A}a:hover{color:#E4FF9A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0D1015; color: #E8ECF1; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #232A33; background: #0D1015">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em; color: #E8ECF1; text-decoration: none">MATCH<span style="color: #C8F25A">IQ</span></a>
+<nav aria-label="Huvudmeny" style="display: flex; gap: 6px; flex-wrap: wrap">
+<a href="#top" style="padding: 10px 14px; border-radius: 8px; color: #9AA4B2; text-decoration: none; font-weight: 500">Matcher</a>
+<a href="#top" style="padding: 10px 14px; border-radius: 8px; background: #1B222B; color: #E8ECF1; text-decoration: none; font-weight: 600">AI-analys</a>
+<a href="#tracker" style="padding: 10px 14px; border-radius: 8px; color: #9AA4B2; text-decoration: none; font-weight: 500">Resultat</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="padding: 6px 10px; border: 1px solid #3A4350; border-radius: 999px; font-size: 12px; color: #9AA4B2">Exempeldata</span>
+<span style="font-size: 14px; color: #9AA4B2">Spelbudget <strong style="color: #E8ECF1">[DIN BUDGET] kr</strong></span>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; font-weight: 700">Dagens AI-analys</h1>
+<p style="margin: 0; color: #9AA4B2; font-size: 16px">Du väljer matcherna. Algoritmen hämtar skador, form och inbördes möten, AI:n räknar egna sannolikheter och jämför med spelbolagets odds. Bara spel där AI:n ser ett övertag hamnar i kupongen.</p>
+</div>
+<ol aria-label="Så fungerar analysen" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #151A21; border: 1px solid #232A33; border-radius: 10px; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C8F25A; color: #0D1015; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span>Välj matcher</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #151A21; border: 1px solid #232A33; border-radius: 10px; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C8F25A; color: #0D1015; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span>Skador · form · H2H</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #151A21; border: 1px solid #232A33; border-radius: 10px; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C8F25A; color: #0D1015; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span>AI-sannolikhet vs odds</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #151A21; border: 1px solid #232A33; border-radius: 10px; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C8F25A; color: #0D1015; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span>Kupong mot målodds</li>
+</ol>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-labelledby="valda" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 id="valda" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Dina valda matcher</h2>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px dashed #3A4350; background: transparent; color: #C8F25A; font-weight: 600; cursor: pointer">+ Lägg till</button>
+</div>
+<sc-for list="{{matches}}" as="m" hint-placeholder-count="4">
+<button type="button" onClick="{{m.select}}" style="{{m.cardStyle}}">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #9AA4B2"><span>{{m.league}}</span><span>{{m.kickoff}}</span></div>
+<div style="font-weight: 600; font-size: 16px; color: #E8ECF1">{{m.home}} – {{m.away}}</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="{{m.bestStyle}}">Bästa edge {{m.bestEdgeText}}</span>
+<sc-if value="{{m.inCoupon}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #C8F25A; font-weight: 600">I kupongen</span></sc-if>
+</div>
+</button>
+</sc-for>
+</section>
+
+<section aria-labelledby="analys" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; background: #151A21; border: 1px solid #232A33; border-radius: 16px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="analys" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">{{sel.home}} – {{sel.away}}</h2>
+<span style="color: #9AA4B2; font-size: 14px">{{sel.league}} · {{sel.kickoff}}</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #0D1015; border: 1px solid #232A33; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #9AA4B2">Form · senaste 5</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px">{{sel.home}}</span><span style="display: flex; gap: 4px"><sc-for list="{{sel.homeFormPills}}" as="f" hint-placeholder-count="5"><span style="{{f.style}}">{{f.t}}</span></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px">{{sel.away}}</span><span style="display: flex; gap: 4px"><sc-for list="{{sel.awayFormPills}}" as="f" hint-placeholder-count="5"><span style="{{f.style}}">{{f.t}}</span></sc-for></span></div>
+</div>
+</div>
+<div style="background: #0D1015; border: 1px solid #232A33; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #9AA4B2">Skador &amp; avstängda</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{sel.injuries}}" as="i" hint-placeholder-count="2"><li style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>{{i.who}}</span><span style="{{i.style}}">{{i.status}}</span></li></sc-for>
+</ul>
+</div>
+<div style="background: #0D1015; border: 1px solid #232A33; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #9AA4B2">Inbördes · senaste 5</h3>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span style="color: #9AA4B2">Hemmalaget</span><span style="font-weight: 600">{{sel.h2h}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #9AA4B2">Mål/match</span><span style="font-weight: 600">{{sel.h2hGoals}}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #9AA4B2">Båda gjorde mål</span><span style="font-weight: 600">{{sel.h2hBtts}}</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 12px; background: #1B222B">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path><circle cx="12" cy="12" r="3"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 14px">AI-bedömning</strong><p style="margin: 0; color: #C9D1DB; font-size: 14px">{{sel.ai}}</p></div>
+</div>
+
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px">
+<thead>
+<tr style="color: #9AA4B2; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; text-align: left">
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600">Marknad</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600">AI-val</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600; text-align: right">Odds</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600; text-align: right">Bolagets %</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600; text-align: right">AI %</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33; font-weight: 600; text-align: right">Edge</th>
+<th scope="col" style="padding: 10px 8px; border-bottom: 1px solid #232A33"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Åtgärd</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{sel.marketRows}}" as="r" hint-placeholder-count="3">
+<tr>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; color: #9AA4B2">{{r.label}}</td>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; font-weight: 600">{{r.pick}}</td>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; text-align: right">{{r.oddsText}}</td>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; text-align: right; color: #9AA4B2">{{r.impliedText}}</td>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; text-align: right">{{r.pText}}</td>
+<td style="padding: 12px 8px; border-bottom: 1px solid #232A33; text-align: right"><span style="{{r.edgeStyle}}">{{r.edgeText}}</span></td>
+<td style="padding: 8px; border-bottom: 1px solid #232A33; text-align: right"><button type="button" onClick="{{r.toggle}}" style="{{r.btnStyle}}">{{r.btnText}}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9AA4B2">Edge = AI-sannolikhet × odds − 1. Positivt värde betyder att AI:n bedömer chansen som större än vad oddset betalar för.</p>
+</section>
+
+<aside aria-labelledby="kupong" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #151A21; border: 1px solid #232A33; border-radius: 16px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="kupong" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Kupong</h2>
+<span style="font-size: 13px; color: #9AA4B2">Målodds {{targetText}}</span>
+</div>
+
+<sc-if value="{{hasPicks}}" hint-placeholder-val="{{true}}">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{picks}}" as="p" hint-placeholder-count="3">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #0D1015; border: 1px solid #232A33; border-radius: 10px">
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; color: #9AA4B2">{{p.match}}</span><span style="font-weight: 600; font-size: 14px">{{p.label}}: {{p.pick}}</span></div>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-weight: 600">{{p.oddsText}}</span><button type="button" aria-label="Ta bort spelet" onClick="{{p.remove}}" style="width: 44px; height: 44px; border: none; background: transparent; color: #9AA4B2; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{noPicks}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 16px; border: 1px dashed #3A4350; border-radius: 10px; color: #9AA4B2; font-size: 14px">Lägg till spel från analysen för att bygga kupongen.</p>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0D1015; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9AA4B2">Totalodds</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">{{oddsText}}</div></div>
+<div style="background: #0D1015; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9AA4B2">AI: chans att gå in</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">{{probText}}</div></div>
+<div style="background: #0D1015; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9AA4B2">Krävs för break-even</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{breakevenText}}</div></div>
+<div style="background: #0D1015; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9AA4B2">Väntevärde</div><div style="{{evStyle}}">{{evText}}</div></div>
+</div>
+
+<div style="{{statusStyle}}">{{statusText}}</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid #232A33; border-radius: 10px">
+<span style="font-size: 12px; color: #9AA4B2">Föreslagen insats (¼-Kelly)</span>
+<span style="font-weight: 600">{{stakeText}} av spelbudgeten</span>
+<span style="font-size: 12px; color: #9AA4B2">Aldrig hela banken på en kupong.</span>
+</div>
+
+<button type="button" style="min-height: 48px; border-radius: 12px; border: none; background: #C8F25A; color: #0D1015; font-weight: 700; font-size: 15px; cursor: pointer">Spara kupong och följ upp</button>
+<p style="margin: 0; font-size: 12px; color: #9AA4B2">Sannolikheten antar att spelen är oberoende. Spel från samma match räknas inte ihop.</p>
+</aside>
+</div>
+
+<section id="tracker" aria-labelledby="resultat" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="resultat" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Håller modellen?</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="background: #151A21; border: 1px solid #232A33; border-radius: 12px; padding: 16px"><div style="font-size: 13px; color: #9AA4B2">Avgjorda kuponger</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">—</div></div>
+<div style="background: #151A21; border: 1px solid #232A33; border-radius: 12px; padding: 16px"><div style="font-size: 13px; color: #9AA4B2">ROI</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">—</div></div>
+<div style="background: #151A21; border: 1px solid #232A33; border-radius: 12px; padding: 16px"><div style="font-size: 13px; color: #9AA4B2">Träff vs AI-förväntat</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">—</div></div>
+<div style="background: #151A21; border: 1px solid #232A33; border-radius: 12px; padding: 16px"><div style="font-size: 13px; color: #9AA4B2">Slår stängningsoddset (CLV)</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">—</div></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9AA4B2">Fylls på när kupongerna avgjorts. Efter ett par hundra spel visar CLV och ROI om AI:n faktiskt hittar value eller bara har tur.</p>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #232A33; font-size: 13px; color: #9AA4B2">
+<span>Spel kan leda till förluster. Sätt gränser innan du spelar.</span>
+<span><a href="https://www.spelpaus.se">Spelpaus.se</a> · Stödlinjen 020-81 91 00 · 18 år</span>
+</footer>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"targetOdds":{"editor":"float","default":4,"min":1.5,"max":20,"step":0.1,"section":"Kupong"},"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { selected: 'm1', coupon: { m1: 0, m2: 1, m3: 2 } };
+  }
+  renderVals() {
+    var self = this;
+    var target = this.props.targetOdds ?? 4;
+    var fmt = function (x, d) { return x.toFixed(d).replace('.', ','); };
+    var pct = function (x) { return fmt(x * 100, 0) + ' %'; };
+    var signed = function (x) { return (x >= 0 ? '+' : '−') + fmt(Math.abs(x) * 100, 1) + ' %'; };
+    var LIME = '#C8F25A', ORANGE = '#FF8A5C';
+    var MATCHES = [
+      { id: 'm1', home: 'Arsenal', away: 'Brentford', league: 'Premier League', kickoff: 'Lör 16:00',
+        homeForm: ['V','V','O','V','V'], awayForm: ['F','V','F','O','F'],
+        injuries: [{ who: 'Brentford · startande mittback', status: 'Borta' }, { who: 'Arsenal · ytter (rotation)', status: 'Osäker' }],
+        h2h: '3V · 1O · 1F', h2hGoals: '2,8', h2hBtts: '2 av 5',
+        ai: 'Starkt hemmalag i form mot ett bortalag utan sin ordinarie mittback. Modellen ger hemmaseger högre chans än marknaden. BTTS är nära jämvikt, ingen tydlig fördel.',
+        markets: [{ label: '1X2', pick: '1 (Arsenal)', odds: 1.55, p: 0.68 }, { label: 'BTTS', pick: 'Nej', odds: 1.95, p: 0.52 }, { label: 'Över/Under 2,5', pick: 'Över 2,5', odds: 1.72, p: 0.60 }] },
+      { id: 'm2', home: 'Aston Villa', away: 'Newcastle', league: 'Premier League', kickoff: 'Lör 18:30',
+        homeForm: ['V','O','V','F','V'], awayForm: ['V','V','O','F','V'],
+        injuries: [{ who: 'Aston Villa · defensiv mittfältare', status: 'Avstängd' }, { who: 'Newcastle · reservmålvakt', status: 'Borta' }],
+        h2h: '2V · 1O · 2F', h2hGoals: '3,2', h2hBtts: '4 av 5',
+        ai: 'Två offensiva lag och svag defensiv struktur när Villas sexa saknas. Båda lagen gör mål är modellens tydligaste spel. Oavgjort ger inget övertag.',
+        markets: [{ label: '1X2', pick: 'X', odds: 3.60, p: 0.27 }, { label: 'BTTS', pick: 'Ja', odds: 1.65, p: 0.64 }, { label: 'Över/Under 2,5', pick: 'Över 2,5', odds: 1.80, p: 0.57 }] },
+      { id: 'm3', home: 'Fulham', away: 'Everton', league: 'Premier League', kickoff: 'Sön 15:00',
+        homeForm: ['O','V','F','V','O'], awayForm: ['F','O','O','F','V'],
+        injuries: [{ who: 'Everton · anfallare', status: 'Borta' }],
+        h2h: '2V · 2O · 1F', h2hGoals: '2,0', h2hBtts: '2 av 5',
+        ai: 'Bortalaget saknar sin främsta målskytt och har gjort få mål på bortaplan. Låg målförväntan. Under 2,5 och hemmaseger har värde.',
+        markets: [{ label: '1X2', pick: '1 (Fulham)', odds: 2.10, p: 0.50 }, { label: 'BTTS', pick: 'Nej', odds: 2.00, p: 0.49 }, { label: 'Över/Under 2,5', pick: 'Under 2,5', odds: 1.70, p: 0.61 }] },
+      { id: 'm4', home: 'Leeds', away: 'Wolves', league: 'Premier League', kickoff: 'Sön 17:30',
+        homeForm: ['F','V','F','O','V'], awayForm: ['O','F','V','F','O'],
+        injuries: [{ who: 'Leeds · högerback', status: 'Osäker' }, { who: 'Wolves · mittback', status: 'Osäker' }],
+        h2h: '1V · 3O · 1F', h2hGoals: '2,4', h2hBtts: '3 av 5',
+        ai: 'Jämn match där marknaden redan prissätter rätt. Inget spel har positivt väntevärde av betydelse. Modellen föreslår att hoppa över matchen.',
+        markets: [{ label: '1X2', pick: '1 (Leeds)', odds: 2.25, p: 0.42 }, { label: 'BTTS', pick: 'Ja', odds: 1.75, p: 0.58 }, { label: 'Över/Under 2,5', pick: 'Över 2,5', odds: 1.95, p: 0.50 }] }
+    ];
+    var coupon = this.state.coupon;
+    var pillStyle = function (t) {
+      var bg = t === 'V' ? LIME : (t === 'F' ? ORANGE : '#3A4350');
+      var fg = t === 'O' ? '#E8ECF1' : '#0D1015';
+      return 'width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: ' + bg + '; color: ' + fg;
+    };
+    var setCoupon = function (id, idx) {
+      var next = Object.assign({}, self.state.coupon);
+      if (idx === null || next[id] === idx) { delete next[id]; } else { next[id] = idx; }
+      self.setState({ coupon: next });
+    };
+    var matches = MATCHES.map(function (m) {
+      var best = Math.max.apply(null, m.markets.map(function (k) { return k.p * k.odds - 1; }));
+      var isSel = self.state.selected === m.id;
+      return {
+        id: m.id, home: m.home, away: m.away, league: m.league, kickoff: m.kickoff,
+        inCoupon: coupon[m.id] !== undefined,
+        bestEdgeText: signed(best),
+        bestStyle: 'font-size: 13px; font-weight: 600; color: ' + (best > 0.02 ? LIME : ORANGE),
+        cardStyle: 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-height: 44px; border-radius: 12px; cursor: pointer; color: #E8ECF1; background: ' + (isSel ? '#1B222B' : '#151A21') + '; border: ' + (isSel ? '2px solid ' + LIME : '1px solid #232A33'),
+        select: function () { self.setState({ selected: m.id }); }
+      };
+    });
+    var s = MATCHES.filter(function (m) { return m.id === self.state.selected; })[0] || MATCHES[0];
+    var sel = {
+      home: s.home, away: s.away, league: s.league, kickoff: s.kickoff, ai: s.ai,
+      h2h: s.h2h, h2hGoals: s.h2hGoals, h2hBtts: s.h2hBtts,
+      homeFormPills: s.homeForm.map(function (t) { return { t: t, style: pillStyle(t) }; }),
+      awayFormPills: s.awayForm.map(function (t) { return { t: t, style: pillStyle(t) }; }),
+      injuries: s.injuries.map(function (i) { return { who: i.who, status: i.status, style: 'font-weight: 600; color: ' + (i.status === 'Osäker' ? '#E8C547' : ORANGE) }; }),
+      marketRows: s.markets.map(function (k, idx) {
+        var e = k.p * k.odds - 1;
+        var on = coupon[s.id] === idx;
+        return {
+          label: k.label, pick: k.pick, oddsText: fmt(k.odds, 2), impliedText: pct(1 / k.odds), pText: pct(k.p),
+          edgeText: signed(e), edgeStyle: 'font-weight: 700; color: ' + (e > 0 ? LIME : ORANGE),
+          btnText: on ? 'I kupongen' : 'Lägg till',
+          btnStyle: 'min-height: 40px; padding: 0 14px; border-radius: 10px; font-weight: 600; cursor: pointer; ' + (on ? 'background: ' + LIME + '; color: #0D1015; border: 1px solid ' + LIME : 'background: transparent; color: #E8ECF1; border: 1px solid #3A4350'),
+          toggle: function () { setCoupon(s.id, idx); }
+        };
+      })
+    };
+    var picks = [];
+    MATCHES.forEach(function (m) {
+      if (coupon[m.id] !== undefined) {
+        var k = m.markets[coupon[m.id]];
+        picks.push({ match: m.home + ' – ' + m.away, label: k.label, pick: k.pick, odds: k.odds, p: k.p, oddsText: fmt(k.odds, 2),
+          remove: function () { setCoupon(m.id, null); } });
+      }
+    });
+    var odds = picks.reduce(function (a, p) { return a * p.odds; }, 1);
+    var prob = picks.reduce(function (a, p) { return a * p.p; }, 1);
+    var ev = prob * odds - 1;
+    var has = picks.length > 0;
+    var status, ok;
+    if (!has) { status = 'Ingen kupong ännu.'; ok = false; }
+    else if (ev <= 0) { status = 'Negativt väntevärde – AI:n avråder från kupongen.'; ok = false; }
+    else if (Math.abs(odds - target) / target <= 0.15) { status = 'Value och nära målodds – kupongen är spelbar.'; ok = true; }
+    else if (odds < target) { status = 'Value, men under målodds. Lägg till ett spel med positiv edge – eller spela den som den är.'; ok = true; }
+    else { status = 'Value, men över målodds. Ta bort ett spel för att höja träffchansen.'; ok = true; }
+    var kelly = has && ev > 0 ? (ev / (odds - 1)) / 4 : 0;
+    return {
+      matches: matches, sel: sel, picks: picks, hasPicks: has, noPicks: !has,
+      targetText: fmt(target, 2),
+      oddsText: has ? fmt(odds, 2) : '—',
+      probText: has ? fmt(prob * 100, 1) + ' %' : '—',
+      breakevenText: has ? fmt(100 / odds, 1) + ' %' : '—',
+      evText: has ? signed(ev) : '—',
+      evStyle: "font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: " + (!has ? '#E8ECF1' : (ev > 0 ? LIME : ORANGE)),
+      statusText: status,
+      statusStyle: 'padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; ' + (ok ? 'background: rgba(200,242,90,0.12); color: ' + LIME : 'background: rgba(255,138,92,0.12); color: ' + ORANGE),
+      stakeText: fmt(kelly * 100, 1) + ' %'
+    };
+  }
+}
+</script>
+</body>
+</html>

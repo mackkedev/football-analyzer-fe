@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, ChevronRight, TrendingUp } from 'lucide-react';
 import { getStryktipsetHistory } from '../services/api';
+import { POOL_PRODUCTS } from '../services/constants';
+import AiLearnings from '../components/AiLearnings';
 import './Stryktipset.css';
 
 function formatCloseDate(dt) {
@@ -49,7 +51,8 @@ function LoadingSkeleton() {
   );
 }
 
-export default function StryktipsetHistory() {
+export default function StryktipsetHistory({ product = 'stryktipset' }) {
+  const pool = POOL_PRODUCTS[product] || POOL_PRODUCTS.stryktipset;
   const [draws, setDraws] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -58,13 +61,13 @@ export default function StryktipsetHistory() {
     try {
       setLoading(true);
       setError(null);
-      setDraws(await getStryktipsetHistory());
-    } catch (err) {
+      setDraws(await getStryktipsetHistory(product));
+    } catch {
       setError('Failed to load history. Is the backend running?');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [product]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -77,13 +80,15 @@ export default function StryktipsetHistory() {
               <TrendingUp size={24} style={{ verticalAlign: 'middle', marginRight: 8 }} />
               Draw History
             </h1>
-            <p className="history-subtitle">All Stryktipset draws with AI prediction accuracy</p>
+            <p className="history-subtitle">All {pool.name} draws with AI prediction accuracy</p>
           </div>
-          <Link to="/stryktipset" className="btn-back">
+          <Link to={pool.path} className="btn-back">
             Current Draw
           </Link>
         </div>
       </div>
+
+      <AiLearnings product={product} />
 
       {loading && <LoadingSkeleton />}
 
@@ -106,7 +111,7 @@ export default function StryktipsetHistory() {
             return (
               <Link
                 key={draw.id}
-                to={`/stryktipset/draw/${draw.drawNumber}`}
+                to={`${pool.path}/draw/${draw.drawNumber}`}
                 className="history-card card"
               >
                 <div className="history-draw-info">
